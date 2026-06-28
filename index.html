@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen — iOS Liquid Glass Landing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SVG-фильтр добавляет микродисторсию для "жидкого" стекла -->
+  <svg class="svg-filters" aria-hidden="true">
+    <filter id="liquid-glass">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="8" result="noise" />
+      <feGaussianBlur in="noise" stdDeviation="2" result="blurredNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <div class="noise"></div>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="cursor-light" id="cursorLight"></div>
+
+  <header class="header">
+    <nav class="nav glass glass-nav">
+      <a class="brand" href="#">
+        <span class="brand-mark"></span>
+        <span>L U M E N</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">
+        <span></span><span></span>
+      </button>
+
+      <div class="nav-center" id="navMenu">
+        <a href="#product">Product</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#resources">Resources</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#company">Company</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#login" class="login">Log in</a>
+        <a href="#start" class="pill dark">Get started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <a class="announcement glass thin-glass" href="#product">
+          <span class="dot"></span>
+          <strong>New</strong>
+          <span>Lumen 2.0 is here.</span>
+          <i>→</i>
+        </a>
+
+        <h1>Clarity for your digital world.</h1>
+        <p class="lead">
+          Lumen brings everything together — projects, people, and progress —
+          in one beautifully simple workspace.
+        </p>
+
+        <div class="hero-actions">
+          <a class="pill dark large" href="#start">
+            Start free trial
+            <span>→</span>
+          </a>
+          <a class="pill light large glass thin-glass" href="#overview">
+            Watch overview
+            <span class="play">▶</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-stage reveal" aria-label="Product preview">
+        <article class="panel main-panel glass liquid-card tilt" data-tilt>
+          <div class="panel-top">
+            <button class="round-icon">☼</button>
+            <div class="avatar"></div>
+          </div>
+
+          <div class="greeting">
+            <h2>Good morning, Alex.</h2>
+            <p>Here's what's happening today.</p>
+          </div>
+
+          <div class="task-list">
+            <div class="task-row">
+              <span class="task-icon soft">✽</span>
+              <div>
+                <b>Design system</b>
+                <small>Updated 2h ago</small>
+              </div>
+              <em>75%</em>
+            </div>
+
+            <div class="task-row">
+              <span class="task-icon dark-icon">◉</span>
+              <div>
+                <b>Website redesign</b>
+                <small>Updated 4h ago</small>
+              </div>
+              <em>60%</em>
+            </div>
+
+            <div class="task-row">
+              <span class="task-icon dark-icon">✦</span>
+              <div>
+                <b>Marketing campaign</b>
+                <small>Updated 1d ago</small>
+              </div>
+              <em>20%</em>
+            </div>
+          </div>
+
+          <a class="panel-link glass thin-glass" href="#projects">
+            View all projects
+            <span>→</span>
+          </a>
+        </article>
+
+        <article class="panel focus-panel glass liquid-card tilt" data-tilt>
+          <small>Focus time</small>
+          <strong>2h 16m</strong>
+          <p>+18% from yesterday</p>
+
+          <div class="bars" aria-hidden="true">
+            <i style="height: 42%"></i>
+            <i style="height: 58%"></i>
+            <i style="height: 78%"></i>
+            <i style="height: 64%"></i>
+            <i style="height: 70%"></i>
+            <i style="height: 50%"></i>
+            <i style="height: 44%"></i>
+          </div>
+
+          <div class="days">
+            <span>M</span><span>T</span><span class="active">W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+        </article>
+
+        <div class="glass-beam"></div>
+      </div>
+    </section>
+
+    <section class="trusted glass liquid-wide reveal">
+      <div class="trusted-row">
+        <span>TRUSTED BY TEAMS AT</span>
+        <b>△ Acme</b>
+        <b>◌ Sphere</b>
+        <b>☁ Cloudforce</b>
+        <b>⌁ Apex</b>
+        <b>▼ Vertex</b>
+      </div>
+
+      <div class="feature-grid" id="product">
+        <article class="feature-card glass liquid-card tilt" data-tilt>
+          <div class="feature-icon">✧</div>
+          <h3>All-in-one workspace</h3>
+          <p>Tasks, docs, files, and chat — all in one place.</p>
+          <a href="#" aria-label="Open">↗</a>
+        </article>
+
+        <article class="feature-card glass liquid-card tilt" data-tilt>
+          <div class="feature-icon">ϟ</div>
+          <h3>Real-time collaboration</h3>
+          <p>See updates instantly and move work forward.</p>
+          <a href="#" aria-label="Open">↗</a>
+        </article>
+
+        <article class="feature-card glass liquid-card tilt" data-tilt>
+          <div class="feature-icon">▣</div>
+          <h3>Enterprise security</h3>
+          <p>Your data is protected with industry-leading security.</p>
+          <a href="#" aria-label="Open">↗</a>
+        </article>
+
+        <article class="feature-card glass liquid-card tilt" data-tilt>
+          <div class="feature-icon">◎</div>
+          <h3>Works anywhere</h3>
+          <p>Beautiful experience on every device.</p>
+          <a href="#" aria-label="Open">↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="metrics" id="solutions">
+      <article class="metric-card glass liquid-card reveal">
+        <span>01</span>
+        <h2>Minimal interface. Maximum focus.</h2>
+        <p>
+          Every layer is built around calm contrast, clean spacing, and subtle glass
+          refraction that reacts to movement.
+        </p>
+      </article>
+
+      <article class="metric-card dark-card reveal">
+        <span>02</span>
+        <h2>Designed like a native OS surface.</h2>
+        <p>
+          Soft highlights, inner shadows, and rounded physics create a premium
+          iOS-style material system.
+        </p>
+      </article>
+    </section>
+
+    <section class="bottom-cta glass thin-glass reveal" id="start">
+      <span class="spark">✦</span>
+      <p><b>Everything you need to ship great work.</b> No clutter. No complexity. Just results.</p>
+      <a href="#pricing">Explore features →</a>
+    </section>
+  </main>
+
+  <footer class="footer" id="company">
+    <p>© 2026 Lumen. Liquid glass landing page concept.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
